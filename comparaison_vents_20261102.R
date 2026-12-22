@@ -72,10 +72,5 @@ for(model in c('Original model','Persistence model'))for(a in c(0,pi/2))for(b in
  ix<-ix+1L;projected[[ix]]<-d
 }
 projected<-do.call(rbind,projected);write.csv(projected,'application/vues_projetees.csv',row.names=FALSE)
-lim<-max(abs(projected$difference))
-g<-ggplot(projected,aes(x,y,fill=difference))+geom_raster()+facet_grid(model~view)+
- scale_fill_gradient2(low='#2166ac',mid='white',high='#b2182b',limits=c(-lim,lim),name='Probability\ndifference')+
- coord_equal()+scale_x_continuous(breaks=c(-1,0,1))+scale_y_continuous(breaks=c(-1,0,1))+
- labs(x='Projected predictor',y='Projected response')+theme_minimal(base_size=10)
-ggsave('application/vues_projetees.pdf',g,width=11,height=5.6)
+source('application/figure7.R', local = TRUE)
 cat('Wind model comparison, 25 CV pairs, descriptive scores and projected displays generated.\n')

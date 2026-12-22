@@ -30,6 +30,16 @@ in `renforcement/` during execution. Use a fresh copy for a fresh run.
 Rscript --vanilla reproduire_revision.R --verify
 ```
 
+To redraw Figure 7 alone from the archived bin probabilities, run
+
+```sh
+Rscript --vanilla application/figure7.R
+```
+
+This writes `application/vues_projetees.pdf` using ggplot2, scales and Cairo
+graphics. The wind analysis calls the same script after computing the bin
+probabilities.
+
 Recalculate all 5,600 original datasets in a separate output directory
 and compare them with the recorded results.
 
